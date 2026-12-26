@@ -35,7 +35,7 @@ def new_user(p:Profile,email=None,pw=None):
 norm=lambda a: a.strip().lower().replace(" ","").replace("_","").rstrip("s")
 def violation(d,p):
     r=R[d["restaurant_id"]]
-    if {norm(a) for a in d["allergens"]} & {norm(a) for a in p["allergens"]}: return "contains your allergen"
+    if any(norm(a) in norm(u) or (norm(u)=="nut" and "nut" in norm(a)) for a in d["allergens"] for u in p["allergens"]): return "contains your allergen"
     v=d["veg_type"]; diet=p["diet"]
     if (diet=="veg" and v!="veg") or (diet=="eggetarian" and v=="nonveg") or (diet=="jain" and (v!="veg" or not d["jain_friendly"])): return "breaks your diet"
     if r["city"].lower()!=p["city"].lower(): return "not in your city"

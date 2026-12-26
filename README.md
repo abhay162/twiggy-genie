@@ -13,7 +13,7 @@ MCP endpoint: `/mcp` (Streamable HTTP), header `Authorization: Bearer <token>`.
 
 ## Feature status
 - Done: sign up/log in, profile, search and ETA, carts, order simulator, 8 MCP tools, confirmation in code, allergen/diet guardrails, Genie chat with tool trace and live cart, eval script.
-- Partial: profile cannot be edited after sign up; tool calls stream but reply text arrives whole; a budget typed in chat is left to the model (only the profile budget is flagged); only two unit tests.
+- Partial: profile cannot be edited after sign up; tool calls stream but reply text arrives whole; a budget typed in chat is left to the model (only the profile budget is flagged); only a few unit tests.
 - Not done: preference memory, pushed live tracking, bonus features.
 
 ## Limits
