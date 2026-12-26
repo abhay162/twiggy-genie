@@ -22,7 +22,8 @@ async def llm(history,tools):
             headers={"x-goog-api-key":os.getenv("GEMINI_API_KEY","")},
             json={"systemInstruction":{"parts":[{"text":SYS}]},"contents":history,"tools":[{"functionDeclarations":tools}]})
     if r.status_code!=200: raise RuntimeError(f"Gemini error {r.status_code}: {r.json().get('error',{}).get('message','')[:200]}")
-    return r.json()["candidates"][0]["content"]
+    j=r.json()
+    return {**j["candidates"][0]["content"],"_usage":j.get("usageMetadata",{})}
 
 async def chat(token,message,url):
     s=sessions.setdefault(token,{"history":[],"pending":None})
@@ -48,7 +49,7 @@ async def chat(token,message,url):
                 h=s["history"]+[{"role":"user","parts":[{"text":message}]}]
                 changed=False
                 for _ in range(8):
-                    reply=await llm(h,tools); h.append(reply)
+                    reply=await llm(h,tools); yield {"type":"usage","usage":reply.pop("_usage",{})}; h.append(reply)
                     calls=[p["functionCall"] for p in reply.get("parts",[]) if "functionCall" in p]
                     if not calls: break
                     results=[]
