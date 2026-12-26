@@ -78,7 +78,9 @@ def cart(c,p):
 
 @mcp.tool()
 def search_restaurants(ctx:Context,query:str="",cuisine:str="",veg_only:bool=False,max_price:int|None=None,min_rating:float=0,max_eta_minutes:int|None=None,min_spice:int=1,limit:int=10)->Dishes:
-    """Find safe dishes (and their restaurants) in the user's city. Diet and allergens are always applied."""
+    """Find safe dishes in the user's city. Diet and allergens are always applied, so never put them in query.
+    query matches dish or restaurant NAMES only: leave it empty for words like dinner, lunch, jain or gluten free.
+    For desserts use cuisine="Desserts"."""
     _,p,_=user(ctx); out=[]
     for d in D.values():
         r=R[d["restaurant_id"]]
